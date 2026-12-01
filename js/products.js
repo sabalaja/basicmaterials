@@ -11,8 +11,8 @@ const productData = {
       "../assets/products/basic_001/6.jpg",
     ],
     sku: "BM-001",
-    material: "LIMITED",
-    dimensions: "40 × 60 × 20 CM",
+    type: "LIMITED",
+    dimensions: "40 x 60 x 20 CM",
     origin: "01.2027",
     price: "COMING SOON",
     reference: "001 / 2026",
@@ -30,8 +30,8 @@ const productData = {
       "../assets/products/basic_002/6.jpg",
     ],
     sku: "BM-002",
-    material: "NORMAL",
-    dimensions: "30 × 45 × 15 CM",
+    type: "NORMAL",
+    dimensions: "30 x 45 x 15 CM",
     origin: "01.2027",
     price: "COMING SOON",
     reference: "002 / 2026",
@@ -68,7 +68,7 @@ function openProduct(id) {
   setProductField("product-title", product.title);
   setProductField("product-description", product.description);
   setProductField("product-sku", product.sku);
-  setProductField("product-material", product.material);
+  setProductField("product-type", product.type);
   setProductField("product-dimensions", product.dimensions);
   setProductField("product-origin", product.origin);
   setProductField("product-price", product.price);
