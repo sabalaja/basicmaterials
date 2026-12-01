@@ -52,7 +52,7 @@ product.gallery.previousAria	Poprzednie zdjęcie	Previous image
 product.gallery.nextAria	Następne zdjęcie	Next image
 product.detail.category	 / PRODUKT	 / PRODUCT
 product.spec.sku	SKU	SKU
-product.spec.dimensions	WYMIARY	DIMENSIONS
+product.spec.dimensions	WYMIARY (mm)	DIMENSIONS (mm)
 product.spec.type	TYP	TYPE
 product.spec.releaseDate	DATA PREMIERY	DATE OF RELEASE
 product.spec.unitPrice	SZTUKA / CENA	UNIT / PRICE

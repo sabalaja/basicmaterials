@@ -52,7 +52,7 @@
   "product.gallery.nextAria": "Next image",
   "product.detail.category": "/ PRODUCT",
   "product.spec.sku": "SKU",
-  "product.spec.dimensions": "DIMENSIONS",
+  "product.spec.dimensions": "DIMENSIONS (mm)",
   "product.spec.type": "TYPE",
   "product.spec.releaseDate": "DATE OF RELEASE",
   "product.spec.unitPrice": "UNIT / PRICE",
