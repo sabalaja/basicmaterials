@@ -18,7 +18,11 @@ function setMenuOpen(isOpen) {
   document.body.classList.toggle("menu-open", isOpen);
 
   const label = menuToggle.querySelector(".menu-toggle__label");
-  if (label) label.textContent = isOpen ? "Close" : "Menu";
+  if (label) {
+    label.textContent = isOpen
+      ? window.i18n?.t("menu.close") || "Close X"
+      : window.i18n?.t("menu.open") || "Menu";
+  }
 }
 
 menuToggle?.addEventListener("click", () => {

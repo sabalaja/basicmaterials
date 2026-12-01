@@ -40,6 +40,7 @@ contact.privacy.policyLink	Polityce prywatności	Privacy Policy
 legal.privacyPolicy	Polityka prywatności	Privacy Policy
 legal.terms	Regulamin	Terms & Conditions
 product.detail.closeAria	Zamknij produkt	Close product
+product.detail.close	ZAMKNIJ X	CLOSE X
 product.gallery.previousAria	Poprzednie zdjęcie	Previous image
 product.gallery.nextAria	Następne zdjęcie	Next image
 product.detail.category	 / PRODUKT	 / PRODUCT
@@ -56,7 +57,9 @@ social.instagram	instagram	instagram
 legal.languageAria	Wybór języka	Language selection
 legal.privacy.closeAria	Zamknij politykę prywatności	Close privacy policy
 legal.terms.closeAria	Zamknij regulamin	Close terms and conditions
-legal.close	ZAMKNIJ ×	CLOSE ×
+legal.close	ZAMKNIJ X	CLOSE X
+menu.open	MENU	MENU
+menu.close	ZAMKNIJ X	CLOSE X
 legal.common.eyebrow	BASIC MATERIALS / DOKUMENTY	BASIC MATERIALS / LEGAL
 legal.privacy.kicker	DOKUMENTY / 01	LEGAL / 01
 legal.terms.kicker	DOKUMENTY / 02	LEGAL / 02
