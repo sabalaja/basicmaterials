@@ -1,7 +1,7 @@
 const productData = {
   "product-01": {
-    title: "BASIC 001",
-    description: "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model t",
+    titleKey: "product.basic001.detailTitle",
+    descriptionKey: "product.basic001.description",
     images: [
       "../assets/products/basic_001/1.jpg",
       "../assets/products/basic_001/2.jpg",
@@ -11,16 +11,16 @@ const productData = {
       "../assets/products/basic_001/6.jpg",
     ],
     sku: "BM-001",
-    type: "LIMITED",
+    typeKey: "product.basic001.type",
     dimensions: "40 x 60 x 20 CM",
     origin: "01.2027",
-    price: "COMING SOON",
+    priceKey: "product.comingSoon",
     reference: "001 / 2026",
   },
 
   "product-02": {
-    title: "BASIC 002",
-    description: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset's Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.",
+    titleKey: "product.basic002.detailTitle",
+    descriptionKey: "product.basic002.description",
     images: [
       "../assets/products/basic_002/1.jpg",
       "../assets/products/basic_002/2.jpg",
@@ -30,10 +30,10 @@ const productData = {
       "../assets/products/basic_002/6.jpg",
     ],
     sku: "BM-002",
-    type: "NORMAL",
+    typeKey: "product.basic002.type",
     dimensions: "30 x 45 x 15 CM",
     origin: "01.2027",
-    price: "COMING SOON",
+    priceKey: "product.comingSoon",
     reference: "002 / 2026",
   },
 };
@@ -58,6 +58,10 @@ function setProductField(id, value) {
   if (element) element.textContent = value;
 }
 
+function translateProductField(key, fallback = "") {
+  return window.i18n?.t(key) || fallback;
+}
+
 function openProduct(id) {
   const product = productData[id];
   if (!product || !overlay) return;
@@ -65,13 +69,19 @@ function openProduct(id) {
   clearTimeout(closeTimer);
   previousFocus = document.activeElement;
 
-  setProductField("product-title", product.title);
-  setProductField("product-description", product.description);
+  setProductField("product-title", translateProductField(product.titleKey));
+  setProductField(
+    "product-description",
+    translateProductField(product.descriptionKey),
+  );
   setProductField("product-sku", product.sku);
-  setProductField("product-type", product.type);
+  setProductField(
+    "product-type",
+    translateProductField(product.typeKey),
+  );
   setProductField("product-dimensions", product.dimensions);
   setProductField("product-origin", product.origin);
-  setProductField("product-price", product.price);
+  setProductField("product-price", translateProductField(product.priceKey));
   setProductField("product-reference", product.reference);
 
   setProductImages(product.images);

@@ -12,6 +12,12 @@ section.products.eyebrow	01 / kolekcja	01 / collection
 product.basic001.title	basic 001	basic 001
 product.basic002.title	basic 002	basic 002
 product.comingSoon	Wkrótce	Coming soon
+product.basic001.detailTitle	BASIC 001	BASIC 001
+product.basic002.detailTitle	BASIC 002	BASIC 002
+product.basic001.description	Kinkiet BASIC 001 to minimalistyczna lampa ścienna, w której widoczny jest jedynie biały marmur. System montażowy wykonany jest z aluminium precyzyjnie frezowanego CNC, a wewnętrzne światło to autorski moduł LED. Całość tworzy wrażenie subtelnego, świecącego kamienia, który wydaje się unosić na ścianie. Model powstał w ramach pierwszej, limitowanej serii.	BASIC 001 is a minimalist wall lamp with only the white marble visible. Its mounting system is made of precision CNC-milled aluminium, and the light source is a custom LED module. Together, these elements create the impression of a subtle, glowing stone that appears to float on the wall. The model was created as part of the first limited series.
+product.basic002.description	Kinkiet BASIC 002 to minimalistyczna lampa ścienna, w której widoczny jest jedynie biały marmur. System montażowy wykonany jest z aluminium precyzyjnie frezowanego CNC, a wewnętrzne światło to autorski moduł LED. Całość tworzy wrażenie subtelnego, świecącego kamienia, który wydaje się unosić na ścianie. Model powstał w ramach pierwszej, limitowanej serii.	BASIC 002 is a minimalist wall lamp with only the white marble visible. Its mounting system is made of precision CNC-milled aluminium, and the light source is a custom LED module. Together, these elements create the impression of a subtle, glowing stone that appears to float on the wall. The model was created as part of the first limited series.
+product.basic001.type	LIMITOWANY	LIMITED
+product.basic002.type	NORMALNY	NORMAL
 product.basic001.ariaLabel	Zobacz szczegóły basic 001	View details of basic 001
 product.basic002.ariaLabel	Zobacz szczegóły basic 002	View details of basic 002
 section.about.eyebrow	02 / studio	02 / studio
