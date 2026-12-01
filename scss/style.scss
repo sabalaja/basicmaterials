@@ -125,6 +125,10 @@ nav {
 }
 
 @media (max-width: $mobile-breakpoint) {
+	:root {
+		scroll-padding-top: 92px;
+	}
+
 	body.menu-open {
 		overflow: hidden;
 	}
