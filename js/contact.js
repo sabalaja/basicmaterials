@@ -36,6 +36,6 @@ contactForm?.addEventListener("submit", async (event) => {
     formStatus.dataset.state = "error";
   } finally {
     submitButton.disabled = false;
-    submitButton.textContent = "SEND MESSAGE ↗";
+    submitButton.textContent = "SEND MESSAGE";
   }
 });
