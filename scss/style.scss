@@ -450,6 +450,32 @@ h2 {
 	width: 100%;
 }
 
+.panel-products--has-teaser {
+	height: auto;
+	min-height: 100svh;
+
+	.panel-content {
+		height: auto;
+	}
+
+	.main-view {
+		flex: 1 1 auto;
+	}
+}
+
+.products-grid--has-teaser {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	align-content: center;
+	justify-items: center;
+	gap: 32px;
+	flex: none;
+
+	.product-card {
+		width: min(100%, max(90px, calc((100svh - 300px) * 0.75)));
+	}
+}
+
 .product-card {
 	// 3:4 portrait images; room for title and caption below.
 	// 300px is a conservative allowance for header, section title and captions.
@@ -471,6 +497,18 @@ h2 {
 	&:focus-visible {
 		outline: 2px solid $color-text;
 		outline-offset: 6px;
+	}
+
+	&--unavailable {
+		cursor: default;
+
+		&:hover {
+			transform: none;
+
+			.product-image::before {
+				filter: blur(8px);
+			}
+		}
 	}
 
 	h3 {
@@ -531,6 +569,10 @@ h2 {
 	&-02 {
 		--product-background: url('../assets/products/basic_002/1.jpg');
 	}
+
+	&-03 {
+		--product-background: url('../assets/products/basic_003/1.jpg');
+	}
 }
 
 @media (max-width: $mobile-breakpoint) {
@@ -547,6 +589,7 @@ h2 {
 	}
 
 	.products-grid {
+		display: flex;
 		flex-direction: column;
 		align-items: stretch;
 		gap: 32px;

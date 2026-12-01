@@ -93,7 +93,7 @@
       </section>
 
       <section
-        class="panel panel-products section-panel"
+        class="panel panel-products panel-products--has-teaser section-panel"
         id="products"
         aria-labelledby="products-title"
       >
@@ -102,7 +102,7 @@
           <h2 id="products-title">{{nav.products}}</h2>
         </div>
         <div class="panel-content main-view">
-          <div class="products-grid">
+          <div class="products-grid products-grid--has-teaser">
             <article
               class="product-card"
               data-product="product-01"
@@ -124,6 +124,12 @@
             >
               <div class="product-image product-image-02"></div>
               <h3>{{product.basic002.title}}</h3>
+              <p>{{product.comingSoon}}</p>
+            </article>
+
+            <article class="product-card product-card--unavailable">
+              <div class="product-image product-image-03"></div>
+              <h3>{{product.basic003.title}}</h3>
               <p>{{product.comingSoon}}</p>
             </article>
           </div>
