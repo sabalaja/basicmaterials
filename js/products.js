@@ -238,7 +238,35 @@ function renderGalleryImage(direction = 0) {
   const imageIndex = currentImageIndex;
   const isModelSlide = mobileGalleryMedia.matches &&
     imageIndex === currentImages.length;
+  if (isModelSlide && direction) {
+    galleryImage.style.setProperty(
+      "--gallery-exit-x",
+      direction > 0 ? "-12%" : "12%",
+    );
+    galleryImage.classList.remove("is-entering");
+    galleryImage.classList.add("is-changing");
+    productModel?.classList.remove("is-gallery-entering");
+    productModel?.style.setProperty(
+      "--gallery-enter-x",
+      direction > 0 ? "12%" : "-12%",
+    );
+    updateGalleryPosition();
+    galleryTimer = setTimeout(() => {
+      if (imageIndex !== currentImageIndex) return;
+      galleryImage.hidden = true;
+      if (!productModel) return;
+      productModel.hidden = false;
+      productModel.classList.add("is-gallery-entering");
+      productModel.offsetWidth;
+      requestAnimationFrame(() => {
+        productModel.classList.remove("is-gallery-entering");
+      });
+    }, 140);
+    return;
+  }
+
   if (productModel) {
+    productModel.classList.remove("is-gallery-entering");
     productModel.hidden = mobileGalleryMedia.matches && !isModelSlide;
   }
   galleryImage.hidden = isModelSlide;
