@@ -20,7 +20,7 @@ function setMenuOpen(isOpen) {
   const label = menuToggle.querySelector(".menu-toggle__label");
   if (label) {
     label.textContent = isOpen
-      ? window.i18n?.t("menu.close") || "Close X"
+      ? window.i18n?.t("menu.close") || "Close"
       : window.i18n?.t("menu.open") || "Menu";
   }
 }

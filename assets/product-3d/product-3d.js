@@ -28,7 +28,7 @@ function initOne(root) {
       <div class="product-3d__message" role="status" hidden></div>
     </div>
     <div class="product-3d__footer">
-      <button class="product-3d__button" type="button" aria-pressed="false">Rozłóż model</button>
+      <button class="product-3d__button" type="button" aria-pressed="false"></button>
     </div>
   `;
 
@@ -37,6 +37,8 @@ function initOne(root) {
   const loading = root.querySelector(".product-3d__loading");
   const message = root.querySelector(".product-3d__message");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const expandLabel = window.i18n?.t("product.3d.expand") || "Expand model";
+  const collapseLabel = window.i18n?.t("product.3d.collapse") || "Collapse model";
   const renderer = new THREE.WebGLRenderer({
     alpha: true,
     antialias: true,
@@ -71,8 +73,7 @@ function initOne(root) {
   let importedScene = null;
 
   function updateState() {
-    const open = hovered || pinned;
-    button.textContent = pinned ? "Złóż model" : "Rozłóż model";
+    button.textContent = pinned ? collapseLabel : expandLabel;
     button.setAttribute("aria-pressed", String(pinned));
   }
 
@@ -105,7 +106,8 @@ function initOne(root) {
     const { width, height } = stage.getBoundingClientRect();
     // Element bywa niewidoczny (display:none) w zamkniętym product details.
     if (width < 1 || height < 1) return;
-    const viewHeight = Math.max(250, 420 / (width / height));
+    const viewScale = root.closest(".is-gallery-slide") ? 350 : 420;
+    const viewHeight = Math.max(250, viewScale / (width / height));
     camera.top = viewHeight / 2;
     camera.bottom = -viewHeight / 2;
     camera.left = (-viewHeight * width) / height / 2;

@@ -956,7 +956,7 @@ body.overlay-open {
 			position: absolute;
 			z-index: 1;
 			inset: 0;
-			padding: 16px 16px 58px;
+			padding: 58px 16px 12px;
 		}
 
 		&__product-3d.is-gallery-slide[hidden] {
@@ -984,9 +984,11 @@ body.overlay-open {
 
 		&__product-3d.is-gallery-slide .product-3d__footer {
 			right: 0;
-			bottom: 0;
+			top: -50px;
+			bottom: auto;
 			left: 0;
-			padding: 8px 0;
+			padding: 0;
+			border-top: 0;
 		}
 	}
 }

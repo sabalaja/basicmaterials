@@ -70,6 +70,7 @@
 }
 
 .product-3d__button {
+  width: 150px;
   border: 1px solid #a8aaa3;
   background: transparent;
   color: #50524e;
@@ -77,6 +78,7 @@
   font: 11px/1.4 Arial, sans-serif;
   text-transform: uppercase;
   letter-spacing: .07em;
+  white-space: nowrap;
   cursor: pointer;
 }
 
