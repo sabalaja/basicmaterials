@@ -41,19 +41,37 @@
           alt="{{header.logoAlt}}"
         />
       </a>
-      <nav aria-label="{{nav.ariaLabel}}">
-        <a href="#products" class="nav-link">{{nav.products}}</a>
-        <a href="#about" class="nav-link">{{nav.about}}</a>
-        <a href="#contact" class="nav-link">{{nav.contact}}</a>
-        <span
-          class="language-switcher"
-          role="group"
-          aria-label="{{legal.languageAria}}"
-        >
-          <a href="/en/" lang="en" hreflang="en" data-lang-link="en">EN</a>
-          <span aria-hidden="true">/</span>
-          <a href="/pl/" lang="pl" hreflang="pl" data-lang-link="pl">PL</a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-controls="primary-navigation"
+        aria-expanded="false"
+      >
+        <span class="menu-toggle__label">Menu</span>
+        <span class="menu-toggle__icon" aria-hidden="true">
+          <span></span>
+          <span></span>
         </span>
+      </button>
+      <nav id="primary-navigation" aria-label="{{nav.ariaLabel}}">
+        <div class="mobile-nav-main">
+          <span
+            class="language-switcher"
+            role="group"
+            aria-label="{{legal.languageAria}}"
+          >
+            <a href="/en/" lang="en" hreflang="en" data-lang-link="en">EN</a>
+            <span aria-hidden="true">/</span>
+            <a href="/pl/" lang="pl" hreflang="pl" data-lang-link="pl">PL</a>
+          </span>
+          <a href="#products" class="nav-link">{{nav.products}}</a>
+          <a href="#about" class="nav-link">{{nav.about}}</a>
+          <a href="#contact" class="nav-link">{{nav.contact}}</a>
+        </div>
+        <div class="mobile-nav-legal">
+          <a href="#privacy" data-legal="privacy">{{legal.privacyPolicy}}</a>
+          <a href="#terms" data-legal="terms">{{legal.terms}}</a>
+        </div>
       </nav>
     </header>
 
@@ -282,6 +300,9 @@
         </div>
       </section>
       <footer class="site-footer">
+        <p class="site-footer__credit">
+          &copy; 2026 Basic Materials &middot; Designed in Poland
+        </p>
         <a href="#privacy" data-legal="privacy">{{legal.privacyPolicy}}</a>
         <a href="#terms" data-legal="terms">{{legal.terms}}</a>
       </footer>
@@ -337,6 +358,7 @@
                 <span>/</span>
                 <span id="gallery-total">01</span>
               </div>
+              <div class="product-gallery__dots" aria-hidden="true"></div>
             </div>
           </div>
         </div>

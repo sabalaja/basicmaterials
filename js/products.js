@@ -169,21 +169,81 @@ const galleryTotal = document.querySelector("#gallery-total");
 
 const prevButton = document.querySelector(".product-gallery__arrow--prev");
 const nextButton = document.querySelector(".product-gallery__arrow--next");
+const productGallery = document.querySelector(".product-gallery");
+const galleryDots = document.querySelector(".product-gallery__dots");
+const productModel = document.querySelector(".product-detail__product-3d");
+const productModelHome = productModel?.parentElement;
+const productModelNextSibling = productModel?.nextSibling;
+const mobileGalleryMedia = window.matchMedia("(max-width: 700px)");
 
 let currentImages = [];
 let currentImageIndex = 0;
 let galleryTimer;
+let touchStart = null;
+let ignoreModelClick = false;
 
 function formatImageNumber(number) {
   return String(number).padStart(2, "0");
 }
 
-function renderGalleryImage() {
+function updateGalleryPosition() {
+  if (!galleryCurrent || !galleryTotal) return;
+
+  galleryCurrent.textContent = formatImageNumber(currentImageIndex + 1);
+  const slideCount = currentImages.length + Number(mobileGalleryMedia.matches);
+  galleryTotal.textContent = formatImageNumber(slideCount);
+
+  galleryDots?.querySelectorAll("span").forEach((dot, index) => {
+    dot.classList.toggle("is-active", index === currentImageIndex);
+  });
+}
+
+function updateProductModelPlacement() {
+  if (!productModel || !productModelHome || !productGallery) return;
+
+  if (mobileGalleryMedia.matches) {
+    productGallery.append(productModel);
+    productModel.classList.add("is-gallery-slide");
+  } else {
+    productModel.classList.remove("is-gallery-slide");
+    productModelHome.insertBefore(productModel, productModelNextSibling);
+    if (currentImageIndex >= currentImages.length) currentImageIndex = 0;
+  }
+
+  galleryDots?.replaceChildren(
+    ...Array.from(
+      { length: currentImages.length + Number(mobileGalleryMedia.matches) },
+      () => document.createElement("span"),
+    ),
+  );
+  renderGalleryImage();
+}
+
+function renderGalleryImage(direction = 0) {
   if (!currentImages.length || !galleryImage) return;
 
   clearTimeout(galleryTimer);
+  galleryImage.onload = null;
 
   const imageIndex = currentImageIndex;
+  const isModelSlide = mobileGalleryMedia.matches &&
+    imageIndex === currentImages.length;
+  if (productModel) {
+    productModel.hidden = mobileGalleryMedia.matches && !isModelSlide;
+  }
+  galleryImage.hidden = isModelSlide;
+  updateGalleryPosition();
+
+  if (isModelSlide) return;
+
+  galleryImage.style.setProperty(
+    "--gallery-exit-x",
+    direction > 0 ? "-12%" : direction < 0 ? "12%" : "0",
+  );
+  galleryImage.style.setProperty(
+    "--gallery-enter-x",
+    direction > 0 ? "12%" : direction < 0 ? "-12%" : "0",
+  );
   galleryImage.classList.add("is-changing");
 
   galleryTimer = setTimeout(() => {
@@ -192,25 +252,33 @@ function renderGalleryImage() {
 
     galleryImage.src = currentImages[imageIndex];
     galleryImage.alt = `Product image ${imageIndex + 1} of ${currentImages.length}`;
+    updateGalleryPosition();
 
-    galleryCurrent.textContent = formatImageNumber(imageIndex + 1);
-
-    galleryTotal.textContent = formatImageNumber(currentImages.length);
-
-    // Preload and fade in when the image is ready
-    if (galleryImage.complete) {
-      galleryImage.classList.remove("is-changing");
-    } else {
-      galleryImage.onload = () => {
+    const revealImage = () => {
+      if (direction) {
+        galleryImage.classList.add("is-entering");
         galleryImage.classList.remove("is-changing");
-      };
+        galleryImage.offsetWidth;
+        requestAnimationFrame(() => {
+          galleryImage.classList.remove("is-entering");
+        });
+      } else {
+        galleryImage.classList.remove("is-changing");
+      }
+    };
+
+    if (galleryImage.complete) {
+      revealImage();
+    } else {
+      galleryImage.onload = revealImage;
     }
-  }, 250);
+  }, direction ? 140 : 0);
 }
 
 function setProductImages(images) {
   currentImages = images;
   currentImageIndex = 0;
+  updateProductModelPlacement();
 
   renderGalleryImage();
 
@@ -221,14 +289,16 @@ function setProductImages(images) {
 }
 
 function changeGalleryImage(direction) {
-  if (currentImages.length < 2) return;
+  const slideCount = currentImages.length + Number(mobileGalleryMedia.matches);
+  if (slideCount < 2) return;
 
   currentImageIndex =
-    (currentImageIndex + direction + currentImages.length) %
-    currentImages.length;
+    (currentImageIndex + direction + slideCount) % slideCount;
 
-  renderGalleryImage();
+  renderGalleryImage(direction);
 }
+
+mobileGalleryMedia.addEventListener("change", updateProductModelPlacement);
 
 prevButton?.addEventListener("click", () => {
   changeGalleryImage(-1);
@@ -237,6 +307,49 @@ prevButton?.addEventListener("click", () => {
 nextButton?.addEventListener("click", () => {
   changeGalleryImage(1);
 });
+
+productGallery?.addEventListener("touchstart", (event) => {
+  if (event.touches.length !== 1) {
+    touchStart = null;
+    return;
+  }
+
+  const touch = event.touches[0];
+  touchStart = { x: touch.clientX, y: touch.clientY };
+}, { passive: true });
+
+productGallery?.addEventListener("touchend", (event) => {
+  if (!touchStart) return;
+
+  const touch = event.changedTouches[0];
+  const deltaX = touch.clientX - touchStart.x;
+  const deltaY = touch.clientY - touchStart.y;
+  touchStart = null;
+
+  if (!window.matchMedia("(max-width: 700px)").matches) return;
+  if (Math.abs(deltaX) < 40 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+
+  if (event.target.closest(".product-detail__product-3d")) {
+    ignoreModelClick = true;
+    setTimeout(() => {
+      ignoreModelClick = false;
+    }, 400);
+  }
+
+  changeGalleryImage(deltaX < 0 ? 1 : -1);
+}, { passive: true });
+
+productGallery?.addEventListener("touchcancel", () => {
+  touchStart = null;
+}, { passive: true });
+
+productGallery?.addEventListener("click", (event) => {
+  if (!ignoreModelClick || !event.target.closest(".product-3d__stage")) return;
+
+  event.preventDefault();
+  event.stopPropagation();
+  ignoreModelClick = false;
+}, true);
 
 document.addEventListener("keydown", (event) => {
   if (
