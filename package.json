@@ -2,7 +2,7 @@
   "scripts": {
     "dev": "npm run build && concurrently -k \"npm:watch:css\" \"npm:watch:site\" \"npm:serve\"",
     "watch:css": "sass --watch scss/style.scss css/style.css",
-    "watch:site": "nodemon --watch index.template.html --watch translations.tsv --watch css --watch js --watch assets --watch scripts/build.mjs --ext html,tsv,css,js,mjs,svg,png,jpg,jpeg,gif,webp,glb,gltf,fbx --delay 300ms --exec \"node scripts/build.mjs\"",
+    "watch:site": "nodemon --watch index.template.html --watch translations.tsv --watch css --watch js --watch assets --watch scripts/build.mjs --ext html,tsv,css,js,mjs,svg,png,jpg,jpeg,gif,webp --delay 300ms --exec \"node scripts/build.mjs\"",
     "serve": "browser-sync start --server dist --files \"dist/**/*\" --port 3000 --startPath /en/ --no-notify",
     "build:css": "sass scss/style.scss css/style.css --style=compressed --no-source-map",
     "build": "npm run build:css && node scripts/build.mjs",

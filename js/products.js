@@ -2,6 +2,7 @@ const productData = {
   "product-01": {
     titleKey: "product.basic001.detailTitle",
     descriptionKey: "product.basic001.description",
+    modelNumber: "001",
     images: [
       "../assets/products/basic_001/1.jpg",
       "../assets/products/basic_001/2.jpg",
@@ -21,6 +22,7 @@ const productData = {
   "product-02": {
     titleKey: "product.basic002.detailTitle",
     descriptionKey: "product.basic002.description",
+    modelNumber: "002",
     images: [
       "../assets/products/basic_002/1.jpg",
       "../assets/products/basic_002/2.jpg",
@@ -62,12 +64,12 @@ function translateProductField(key, fallback = "") {
   return window.i18n?.t(key) || fallback;
 }
 
-function openProduct(id) {
-  const product = productData[id];
+function openProduct(card) {
+  const product = productData[card.dataset.product];
   if (!product || !overlay) return;
 
   clearTimeout(closeTimer);
-  previousFocus = document.activeElement;
+  previousFocus = card;
 
   setProductField("product-title", translateProductField(product.titleKey));
   setProductField(
@@ -84,6 +86,7 @@ function openProduct(id) {
   setProductField("product-price", translateProductField(product.priceKey));
   setProductField("product-reference", product.reference);
 
+  productModelViewer?.setAttribute("data-product-3d", product.modelNumber);
   setProductImages(product.images);
   const enquiry = document.querySelector("#product-enquiry");
 
@@ -93,12 +96,16 @@ function openProduct(id) {
     enquiry.href = `mailto:contact@basicmaterials.studio?subject=${subject}`;
   }
 
+  card.scrollIntoView({
+    behavior: reducedMotion.matches ? "instant" : "smooth",
+    block: "center",
+  });
   overlay.setAttribute("aria-hidden", "false");
   overlay.classList.add("is-open");
   document.body.classList.add("overlay-open");
 
   backgroundElements.forEach((el) => (el.inert = true));
-  closeButton?.focus();
+  closeButton?.focus({ preventScroll: true });
 }
 
 function closeProduct() {
@@ -115,13 +122,13 @@ function closeProduct() {
 
     overlay.setAttribute("aria-hidden", "true");
     backgroundElements.forEach((el) => (el.inert = false));
-    previousFocus?.focus();
+    previousFocus?.focus({ preventScroll: true });
   }, duration);
 }
 
 // Product cards
 document.querySelectorAll("[data-product]").forEach((card) => {
-  const open = () => openProduct(card.dataset.product);
+  const open = () => openProduct(card);
 
   card.addEventListener("click", open);
 
@@ -182,6 +189,7 @@ const nextButton = document.querySelector(".product-gallery__arrow--next");
 const productGallery = document.querySelector(".product-gallery");
 const galleryDots = document.querySelector(".product-gallery__dots");
 const productModel = document.querySelector(".product-detail__product-3d");
+const productModelViewer = productModel?.querySelector("[data-product-3d]");
 const productModelHome = productModel?.parentElement;
 const productModelNextSibling = productModel?.nextSibling;
 const mobileGalleryMedia = window.matchMedia("(max-width: 700px)");
